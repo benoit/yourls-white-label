@@ -3,7 +3,7 @@
 Plugin Name: White Label
 Description: Retire les éléments de marque des pages HTML sans modifier le cœur.
 Version: 1.0.1
-Author: White Label
+Author: Benoit Cazenave
 */
 
 namespace BeWhiteLabel;
