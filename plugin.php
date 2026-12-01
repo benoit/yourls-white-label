@@ -2,7 +2,7 @@
 /*
 Plugin Name: White Label
 Description: Retire les éléments de marque des pages HTML sans modifier le cœur.
-Version: 1.0.0
+Version: 1.0.1
 Author: White Label
 */
 
@@ -25,8 +25,14 @@ function empty_footer($original = '') {
     return '';
 }
 
+/** Le menu natif vérifie isset($help_link) : null retire aussi son élément li. */
+function remove_help_link($original = '') {
+    return null;
+}
+
 yourls_add_filter('html_title', __NAMESPACE__ . '\\title', 1000);
 yourls_add_filter('html_footer_text', __NAMESPACE__ . '\\empty_footer', 1000);
+yourls_add_filter('help_link', __NAMESPACE__ . '\\remove_help_link', 1000);
 
 /** Préserve les réponses API, téléchargements et redirections. */
 function is_html_response() {

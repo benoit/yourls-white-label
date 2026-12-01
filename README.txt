@@ -1,5 +1,5 @@
 WHITE LABEL — Plugin pour YOURLS
-Version 1.0.0
+Version 1.0.1
 
 INSTALLATION
 1. Copier le dossier white-label dans user/plugins/ sur votre serveur.
@@ -14,6 +14,7 @@ define('BE_WHITE_LABEL_NAME', 'Mon service');
 Par défaut, le titre et les mentions de navigation deviennent « Liens courts ».
 
 FONCTIONNEMENT
+- Supprime l'entrée Aide du menu d'administration qui mène à readme.html.
 - Supprime du HTML le logo natif et son en-tête, ainsi que le footer natif.
 - Neutralise le titre, retire la meta generator et la description native.
 - Retire les favicons déclarés et ajoute une icône vide (data:,).
@@ -41,6 +42,8 @@ déjà compressées sont conservés. Seuls les documents complets commençant pa
 Les pages d'installation, de maintenance, de mise à jour ou erreurs émises avant
 le chargement des plugins ne peuvent pas être modifiées par ce plugin.
 Les ressources statiques et en-têtes HTTP ne sont pas nettoyés.
+Le fichier statique readme.html reste accessible par son URL directe :
+le plugin retire son entrée de menu, sans modifier ce fichier du cœur.
 Les favicons personnalisés sont également neutralisés.
 
 Le traitement DOM peut normaliser la mise en forme du HTML. Tester avec vos

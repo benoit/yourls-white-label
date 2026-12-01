@@ -2,7 +2,11 @@
 // Exécuter : php tests/check.php (PHP avec extension DOM).
 define('YOURLS_ABSPATH', __DIR__);
 define('BE_WHITE_LABEL_NAME', 'Mes liens $1 & <Privé>');
-function yourls_add_filter(...$args) {}
+$registered_filters = array();
+function yourls_add_filter($hook, $callback, ...$args) {
+    global $registered_filters;
+    $registered_filters[$hook] = $callback;
+}
 require dirname(__DIR__) . '/plugin.php';
 ob_end_clean();
 if (!class_exists('DOMDocument')) {
@@ -15,6 +19,11 @@ function check($condition, $message) {
         exit(1);
     }
 }
+check(isset($registered_filters['help_link']), 'filtre du menu Aide enregistré');
+$help_link = call_user_func($registered_filters['help_link'], '<a href="https://exemple.fr/readme.html">Aide</a>');
+// Reproduit la condition du menu natif : aucune entrée, même vide, ne doit rester.
+$help_menu = isset($help_link) ? '<li id="admin_menu_help_link">' . $help_link . '</li>' : '';
+check($help_menu === '', 'entrée Aide supprimée sans élément li vide');
 $script = '<script>const yourls_token = "<tag>&YOURLS";</script>';
 $input = '<!doctype html><html><head><meta charset="utf-8"><title>YOURLS</title>'
     . '<meta name="generator" content="YOURLS 1.10"><meta name="description" content="YOURLS">'

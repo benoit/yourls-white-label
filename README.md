@@ -23,6 +23,7 @@ Le nom par défaut est « Liens courts ».
 ## Éléments retirés
 
 - Logo et en-tête natifs, footer natif.
+- Entrée « Aide » de l’administration pointant vers `readme.html`.
 - Métadonnées generator et description de marque.
 - Favicon, remplacé par une icône vide.
 - Commentaires HTML contenant YOURLS, hors blocs protégés.
@@ -35,6 +36,8 @@ Les identifiants, chemins techniques, scripts et données enregistrées sont pr�
 Les pages émises avant le chargement des plugins ne sont pas couvertes. Les réponses API/JSON, fragments AJAX, redirections et téléchargements sont conservés. Le HTML est mis en mémoire jusqu’à la fin de la réponse et peut être normalisé par DOM.
 
 Consulter [README.txt](README.txt) pour le périmètre détaillé et les contrôles à effectuer sur une installation.
+
+Le fichier statique `readme.html` reste accessible par son URL directe ; seule son entrée de menu est retirée.
 
 ## Vérification
 
