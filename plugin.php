@@ -1,6 +1,7 @@
 <?php
 /*
 Plugin Name: White Label
+Plugin URI: https://github.com/benoit/yourls-white-label
 Description: Retire les éléments de marque des pages HTML sans modifier le cœur.
 Version: 1.0.1
 Author: Benoit Cazenave
